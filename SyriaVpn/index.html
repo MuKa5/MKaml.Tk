@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Syria VPN</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(ellipse at top, #1a2b45, #0b1220 70%);
+    font-family: Tahoma, Arial, sans-serif;
+    color: #edf3ff;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+}
+
+main {
+    width: min(100%, 520px);
+    background: #131f33;
+    border: 1px solid #263650;
+    border-radius: 20px;
+    padding: 26px;
+    box-shadow: 0 20px 60px #0006;
+}
+
+h1 {
+    font-size: 23px;
+    margin: 0 0 10px;
+}
+
+.sub {
+    color: #a8b6cc;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    margin: 16px 0 8px;
+}
+
+input {
+    width: 100%;
+    background: #0b1526;
+    border: 1px solid #30435f;
+    border-radius: 11px;
+    padding: 13px;
+    color: white;
+    font: inherit;
+    outline: none;
+}
+
+input:focus {
+    border-color: #36c2a1;
+}
+
+button, .download {
+    width: 100%;
+    border: 0;
+    border-radius: 11px;
+    padding: 14px;
+    font: bold 15px Tahoma;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    display: block;
+}
+
+button {
+    margin-top: 22px;
+    background: #36c2a1;
+    color: #06251f;
+}
+
+button:disabled {
+    opacity: .55;
+    cursor: wait;
+}
+
+.download {
+    margin-top: 12px;
+    background: #263b58;
+    color: white;
+}
+
+#status {
+    display: none;
+    margin-top: 18px;
+    padding: 13px;
+    border-radius: 10px;
+    background: #0b1526;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.error {
+    color: #ff7777;
+}
+
+.success {
+    color: #7de5c6;
+}
+
+/* قسم شرح التشغيل */
+.guide {
+    margin-top: 22px;
+    padding: 16px;
+    background: #0b1526;
+    border: 1px solid #263650;
+    border-radius: 14px;
+}
+
+.guide h2 {
+    font-size: 15px;
+    margin: 0 0 10px;
+    color: #36c2a1;
+}
+
+.guide ol {
+    margin: 0;
+    padding-right: 18px;
+    color: #d5e0f2;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.guide-app {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid #1e2d45;
+    font-size: 13px;
+    color: #a8b6cc;
+    text-align: center;
+}
+
+.store-btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    background: #1d324d;
+    border: 1px solid #36c2a1;
+    color: #7de5c6;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    transition: .2s ease;
+}
+
+.store-btn:hover {
+    background: #36c2a1;
+    color: #06251f;
+}
+
+.note {
+    font-size: 12px;
+    color: #a8b6cc;
+    line-height: 1.8;
+    margin-top: 18px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* حقوق سعيد */
+.footer {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #263650;
+    text-align: center;
+}
+
+.footer-text {
+    color: #a8b6cc;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.credit-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 25px;
+    min-width: 180px;
+    border-radius: 50px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    background: linear-gradient(
+        135deg,
+        #36c2a1,
+        #168dba,
+        #536dfe
+    );
+    border: 1px solid #65f5db;
+    box-shadow:
+        0 0 8px #36c2a1,
+        0 0 18px #36c2a188,
+        0 0 35px #168dba55;
+    overflow: hidden;
+    transition: .3s ease;
+    animation: glow 2s infinite alternate;
+}
+
+.credit-button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #ffffff99,
+        transparent
+    );
+    transform: skewX(-25deg);
+    animation: shine 3s infinite;
+}
+
+.credit-button:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow:
+        0 0 12px #36c2a1,
+        0 0 28px #36c2a1aa,
+        0 0 45px #168dba88;
+}
+
+.credit-button span {
+    position: relative;
+    z-index: 1;
+}
+
+.footer-copy {
+    color: #687c99;
+    font-size: 11px;
+    margin-top: 15px;
+}
+
+@keyframes glow {
+    from {
+        box-shadow:
+            0 0 8px #36c2a1,
+            0 0 18px #36c2a166;
+    }
+    to {
+        box-shadow:
+            0 0 14px #36c2a1,
+            0 0 30px #36c2a1aa,
+            0 0 45px #168dba66;
+    }
+}
+
+@keyframes shine {
+    0% {
+        left: -100%;
+    }
+    45%, 100% {
+        left: 150%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .credit-button,
+    .credit-button::before {
+        animation: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main>
+
+    <h1>إنشاء ملف إعداد VPN</h1>
+
+    <p class="sub">
+        أدخل الاسم، وسيتم إنشاء معرف جهاز عشوائي
+        وتسجيل الجهاز وإنشاء ملف الاتصال تلقائياً.
+    </p>
+
+    <form id="vpnForm">
+
+        <label for="name">الاسم</label>
+
+        <input
+            id="name"
+            type="text"
+            maxlength="60"
+            placeholder="أدخل الاسم"
+            required
+        >
+
+        <label for="model">اسم الجوال</label>
+
+        <input
+            id="model"
+            type="text"
+            placeholder="مثال: Pixel 8"
+            maxlength="120"
+            required
+        >
+
+        <button id="submitBtn" type="submit">
+            تسجيل وإنشاء ملف الإعداد
+        </button>
+
+    </form>
+
+    <div id="status" role="status" aria-live="polite"></div>
+
+    <a
+        id="downloadLink"
+        class="download hidden"
+        download="SyriaVpn.conf"
+    >
+        تحميل ملف الإعداد
+    </a>
+
+    <!-- شرح طريقة التشغيل -->
+    <section class="guide">
+        <h2>طريقة تشغيل الـ VPN بعد التحميل</h2>
+        <ol>
+            <li>بعد تحميل ملف الإعداد الذي تم إنشاؤه، افتح تطبيق <strong>WireGuard</strong> على جهازك.</li>
+            <li>اضغط على زر <strong>(+)</strong> واختر <strong>استيراد من ملف أو أرشيف</strong>.</li>
+            <li>اختر ملف الإعداد الذي قمت بتحميله، ثم فعّل زر الاتصال لتشغيل الـ VPN.</li>
+        </ol>
+
+        <div class="guide-app">
+            إذا لم يكن تطبيق WireGuard مثبّتاً لديك، يمكنك تحميله من المتجر أو من الموقع الرسمي:
+            <br>
+            <a
+                href="https://play.google.com/store/apps/details?id=com.wireguard.android"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="store-btn"
+            >
+                تحميل تطبيق WireGuard من Google Play
+            </a>
+            <br>
+            <a
+                href="https://www.wireguard.com/install/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="store-btn"
+            >
+                تحميل تطبيق WireGuard من الموقع الرسمي
+            </a>
+        </div>
+    </section>
+
+    <p class="note">
+        يتم إنشاء DID عشوائي مكون من 32 خانة،
+        ويستخدم في جميع طلبات الاتصال.
+        يتضمن اسم ملف الإعداد رقم اليوم والساعة والدقيقة وقت إنشائه.
+    </p>
+
+    <!-- حقوق التصميم والبرمجة -->
+    <footer class="footer">
+
+        <div class="footer-text">
+            تصميم وبرمجة
+        </div>
+
+        <a
+            href="https://ssss.sy"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="credit-button"
+        >
+            <span>✦ صنع سعيد ✦</span>
+        </a>
+
+        <div class="footer-copy">
+            جميع الحقوق محفوظة © Saied
+        </div>
+
+    </footer>
+
+</main>
+
+<script>
+(() => {
+
+"use strict";
+
+const API =
+"https://mikrotiksyria.com/alburaq_vpn/api.php";
+
+const VPN_KEY = "bb089b3c2383b05cd7d58a32";
+
+const VERSION = "1.6";
+
+function getFileName() {
+    const now = new Date();
+    const day = String(now.getDate()).padStart(2, "0");
+    const hour = String(now.getHours()).padStart(2, "0");
+    const minute = String(now.getMinutes()).padStart(2, "0");
+
+    return `SyriaVpn-${day}${hour}${minute}.conf`;
+}
+
+const form = document.getElementById("vpnForm");
+const button = document.getElementById("submitBtn");
+const statusBox = document.getElementById("status");
+const downloadLink = document.getElementById("downloadLink");
+const modelInput = document.getElementById("model");
+
+
+/* إنشاء DID عشوائي 32 خانة */
+function generateDID() {
+
+    const bytes = new Uint8Array(16);
+
+    crypto.getRandomValues(bytes);
+
+    return Array.from(bytes)
+        .map(b => b.toString(16).padStart(2, "0"))
+        .join("");
+
+}
+
+
+/* استخراج اسم طراز الجوال فقط */
+async function getPhoneModel() {
+
+    // الطريقة الأولى: User Agent Client Hints
+    try {
+
+        if (
+            navigator.userAgentData &&
+            navigator.userAgentData.getHighEntropyValues
+        ) {
+
+            const info =
+                await navigator.userAgentData.getHighEntropyValues(
+                    ["model"]
+                );
+
+            if (info.model && info.model.trim()) {
+                return info.model.trim();
+            }
+
+        }
+
+    } catch (e) {}
+
+
+    // الطريقة الثانية: استخراج طراز Android
+    const ua = navigator.userAgent;
+
+    const match = ua.match(
+        /Android\s+[^;]+;\s*([^;)]+)/
+    );
+
+    if (match) {
+
+        let model = match[1].trim();
+
+        model = model.replace(/\s+Build\/.*$/i, "");
+        model = model.replace(/\s+wv$/i, "");
+
+        if (
+            model &&
+            !/^Linux$/i.test(model) &&
+            !/^K$/i.test(model)
+        ) {
+            return model;
+        }
+
+    }
+
+    return "";
+
+}
+
+
+/* تعبئة اسم الجوال تلقائياً */
+getPhoneModel().then(model => {
+
+    if (model) {
+        modelInput.value = model;
+    }
+
+});
+
+
+/* عرض حالة العملية */
+function showStatus(message, type = "") {
+
+    statusBox.textContent = message;
+    statusBox.className = type;
+    statusBox.style.display = "block";
+
+}
+
+
+/* إرسال طلب POST */
+async function post(action, did, token, body) {
+
+    const response = await fetch(
+        `${API}?action=${encodeURIComponent(action)}&code=6`,
+        {
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json",
+                "X-VPN-Key": VPN_KEY,
+                "X-VPN-Did": did,
+                "X-VPN-Token": token || ""
+            },
+
+            body: JSON.stringify(body)
+        }
+    );
+
+    const raw = await response.text();
+
+    let data;
+
+    try {
+
+        data = JSON.parse(raw);
+
+    } catch {
+
+        throw new Error(
+            `استجابة غير صالحة من الخادم: ${raw.slice(0, 300)}`
+        );
+
+    }
+
+    if (!response.ok) {
+
+        throw new Error(
+            data.message ||
+            data.error ||
+            `HTTP ${response.status}`
+        );
+
+    }
+
+    if (data.ok !== true) {
+
+        throw new Error(
+            data.message ||
+            data.error ||
+            `فشل طلب ${action}`
+        );
+
+    }
+
+    return data;
+
+}
+
+
+/* إنشاء رابط تحميل ملف CONF */
+function createDownload(conf) {
+
+    const blob = new Blob(
+        [conf],
+        {
+            type: "application/octet-stream"
+        }
+    );
+
+    const objectUrl = URL.createObjectURL(blob);
+
+    downloadLink.href = objectUrl;
+
+    const fileName = getFileName();
+    downloadLink.download = fileName;
+
+    downloadLink.textContent = "تحميل " + fileName;
+
+    downloadLink.classList.remove("hidden");
+
+}
+
+
+/* تنفيذ عمليات التسجيل والاتصال */
+form.addEventListener("submit", async (event) => {
+
+    event.preventDefault();
+
+    downloadLink.classList.add("hidden");
+    downloadLink.removeAttribute("href");
+
+    button.disabled = true;
+
+    const name =
+        document.getElementById("name").value.trim();
+
+    const model = modelInput.value.trim();
+
+    if (!name || !model) {
+
+        showStatus(
+            "يرجى إدخال الاسم واسم الجوال.",
+            "error"
+        );
+
+        button.disabled = false;
+        return;
+
+    }
+
+    // توليد DID جديد
+    const did = generateDID();
+
+    try {
+
+        // 1 - تسجيل الجهاز
+        showStatus("1/3 - جارٍ تسجيل الجهاز...");
+
+        const registration = await post(
+            "register",
+            did,
+            "",
+            {
+                name: name,
+                model: model,
+                ver: VERSION
+            }
+        );
+
+
+        if (!registration.token) {
+
+            throw new Error(
+                "لم يتم الحصول على Token من الخادم."
+            );
+
+        }
+
+        const token = registration.token;
+
+
+        // 2 - جلب حالة الحساب
+        showStatus("2/3 - جارٍ جلب حالة الحساب...");
+
+        await post(
+            "status",
+            did,
+            token,
+            {}
+        );
+
+
+        // 3 - طلب ملف الاتصال
+        showStatus("3/3 - جارٍ إنشاء ملف الاتصال...");
+
+        const connection = await post(
+            "connect",
+            did,
+            token,
+            {}
+        );
+
+
+        if (
+            typeof connection.conf !== "string" ||
+            !connection.conf.trim()
+        ) {
+
+            throw new Error(
+                "لم يتم استلام ملف الإعدادات من الخادم."
+            );
+
+        }
+
+
+        // إنشاء ملف باسم يتضمن اليوم والساعة والدقيقة
+        createDownload(connection.conf);
+
+
+        showStatus(
+            "تم إنشاء ملف الإعداد بنجاح. يمكنك الآن تحميل الملف بالاسم الظاهر في زر التحميل.",
+            "success"
+        );
+
+
+    } catch (error) {
+
+        const message =
+            error instanceof TypeError
+            ? "تعذر الاتصال بالخادم. تحقق من الإنترنت وإعدادات CORS."
+            : (error.message || "حدث خطأ غير معروف.");
+
+        showStatus(
+            "حدث خطأ: " + message,
+            "error"
+        );
+
+    } finally {
+
+        button.disabled = false;
+
+    }
+
+});
+
+})();
+</script>
+
+</body>
+</html>
