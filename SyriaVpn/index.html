@@ -406,6 +406,8 @@ const VPN_KEY = "bb089b3c2383b05cd7d58a32";
 
 const VERSION = "1.6";
 
+const CODE = "30";
+
 function getFileName() {
     const now = new Date();
     const day = String(now.getDate()).padStart(2, "0");
@@ -514,7 +516,7 @@ function showStatus(message, type = "") {
 async function post(action, did, token, body) {
 
     const response = await fetch(
-        `${API}?action=${encodeURIComponent(action)}&code=6`,
+        `${API}?action=${encodeURIComponent(action)}&code=${CODE}`,
         {
             method: "POST",
 
