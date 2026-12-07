@@ -629,7 +629,7 @@ form.addEventListener("submit", async (event) => {
     try {
 
         // 1 - تسجيل الجهاز
-        showStatus("1/3 - جارٍ تسجيل الجهاز...");
+        showStatus("1/4 - جارٍ تسجيل الجهاز...");
 
         const registration = await post(
             "register",
@@ -655,7 +655,7 @@ form.addEventListener("submit", async (event) => {
 
 
         // 2 - جلب حالة الحساب
-        showStatus("2/3 - جارٍ جلب حالة الحساب...");
+        showStatus("2/4 - جارٍ جلب حالة الحساب...");
 
         await post(
             "status",
@@ -664,9 +664,19 @@ form.addEventListener("submit", async (event) => {
             {}
         );
 
+        // 3 - جلب تجربة مجانية 5 دقائق
+        showStatus("3/4 - جارٍ جلب تجربة مجانية 5 دقائق...");
 
-        // 3 - طلب ملف الاتصال
-        showStatus("3/3 - جارٍ إنشاء ملف الاتصال...");
+        await post(
+            "grace",
+            did,
+            token,
+            {}
+        );
+
+
+        // 4 - طلب ملف الاتصال
+        showStatus("4/4 - جارٍ إنشاء ملف الاتصال...");
 
         const connection = await post(
             "connect",
